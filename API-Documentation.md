@@ -1,5 +1,4 @@
-## Usage
-Step 1: Declare and Initialize MediaPicker.
+Declare and Initialize MediaPicker.
 
 #### Java
 ```java
