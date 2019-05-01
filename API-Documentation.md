@@ -7,7 +7,7 @@ MediaPickerConfig pickerConfig = new MediaPickerConfig()
         .setUriPermanentAccess(true)
         .setShowConfirmationDialog(true);
         
-MediaPicker.with(this,Constants.FileTypes.MEDIA_TYPE_IMAGE)
+MediaPicker.with(this,MediaPicker.MediaTypes.IMAGE)
         .setConfig(pickerConfig)
         .setFileMissingListener(new MediaPicker.MediaPickerImpl.OnMediaListener() {
             @Override
@@ -40,7 +40,7 @@ val pickerConfig = MediaPickerConfig()
         .setAllowMultiSelection(allowMultiple)
         .setShowConfirmationDialog(true)
 
-MediaPicker.with(this, Constants.FileTypes.MEDIA_TYPE_IMAGE)
+MediaPicker.with(this, MediaPicker.MediaTypes.IMAGE)
         .setConfig(pickerConfig)
         .setFileMissingListener(object : MediaPicker.MediaPickerImpl.OnMediaListener{
             override fun onMissingFileWarning() {
@@ -95,7 +95,7 @@ In Android many times the file not exist physically but may contain uri. Such fi
 ```
 #### 3. Media types:
 It's a type of file user want to select.
-1. **MEDIA_TYPE_IMAGE** : for picking image files
-2. **MEDIA_TYPE_VIDEO** : for picking video files
-3. **MEDIA_TYPE_AUDIO** : for picking audio files
+1. **IMAGE** : for picking image files
+2. **VIDEO** : for picking video files
+3. **AUDIO** : for picking audio files
 
