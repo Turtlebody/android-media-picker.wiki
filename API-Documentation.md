@@ -2,9 +2,12 @@ Declare and Initialize MediaPicker.
 
 #### Java
 ```java
-PickerConfig pickerConfig = new PickerConfig().setAllowMultiImages(false).setShowConfirmationDialog(true);
+MediaPickerConfig pickerConfig = new MediaPickerConfig()
+        .setAllowMultiSelection(false)
+        .setUriPermanentAccess(true)
+        .setShowConfirmationDialog(true);
         
-MediaPicker.with(this,Constants.FileTypes.FILE_TYPE_IMAGE)
+MediaPicker.with(this,Constants.FileTypes.MEDIA_TYPE_IMAGE)
         .setConfig(pickerConfig)
         .setFileMissingListener(new MediaPicker.MediaPickerImpl.OnMediaListener() {
             @Override
@@ -19,7 +22,7 @@ MediaPicker.with(this,Constants.FileTypes.FILE_TYPE_IMAGE)
 
             @Override
             public void onNext(ArrayList<Uri> uris) {
-                //uri: list of uri
+                //uris: list of uri
             }
 
             @Override
@@ -32,31 +35,42 @@ MediaPicker.with(this,Constants.FileTypes.FILE_TYPE_IMAGE)
 
 #### Kotlin
 ```kotlin
-val pickerConfig = PickerConfig().setAllowMultiImages(allowMultiple).setShowConfirmationDialog(true)
-MediaPicker.with(this, fileType)
+val pickerConfig = MediaPickerConfig()
+        .setUriPermanentAccess(false)
+        .setAllowMultiSelection(allowMultiple)
+        .setShowConfirmationDialog(true)
+
+MediaPicker.with(this, Constants.FileTypes.MEDIA_TYPE_IMAGE)
         .setConfig(pickerConfig)
         .setFileMissingListener(object : MediaPicker.MediaPickerImpl.OnMediaListener{
             override fun onMissingFileWarning() {
-                Toast.makeText(this@ActivityHome,"some file is missing",Toast.LENGTH_LONG).show()
+                //trigger when some file are missing
             }
         })
         .onResult()
         .subscribe({
-            info { "success: $it" }
+            println ( "success: $it" )
         },{
-            info { "error: $it" }
+            println ( "error: $it" )
         })
 ```
 
-#### 1. PickerConfig:
+#### 1. MediaPickerConfig:
 It is use to set the configuration.
-1. **.setAllowMultiImages(booleanValue)**: tells whether to select single file or multiple file.
-2. **.setAllowMultiImages(booleanValue)**: tells whether to show confirmation dialog on selecting the file(only work in single file selection).
+1. **.setAllowMultiSelection(booleanValue)**: tells whether to select single file or multiple file.
+2. **.setUriPermanentAccess(booleanValue)**: grant uri access permission. 
+* Temporary uri may not work once your app terminates(so storaring temporary uri in database is not good practise, so use permanent uri in such case).
+* This option only works while selecting file from default android intent.
+* The file user select from our custom ui always return uri with permanent access grant.
+3. **.setShowConfirmationDialog(booleanValue)**: tells whether to show confirmation dialog on selecting the file(only work in single file selection).
 
 eg.
 ```java
-//Pick single file with confirmation dialog
-PickerConfig pickerConfig = new PickerConfig().setAllowMultiImages(false).setShowConfirmationDialog(true);
+//Pick single file with permanent access uri and confirmation dialog
+MediaPickerConfig pickerConfig = new MediaPickerConfig()
+        .setAllowMultiSelection(false)
+        .setUriPermanentAccess(true)
+        .setShowConfirmationDialog(true);
 ```
 
 #### 2. ExtraListener:
